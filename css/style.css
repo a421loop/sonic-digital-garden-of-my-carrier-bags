@@ -6,7 +6,8 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:2px}
 .sans{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 #top{position:fixed;top:0;left:0;right:0;height:80px;display:flex;align-items:flex-end;gap:12px;padding:0 18px 10px;box-sizing:border-box;z-index:30;border-bottom:1px solid var(--line);background:var(--bg);font:13px ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 #top .t{font:italic 22px/1 Georgia,serif;cursor:pointer;white-space:nowrap;padding-left:2px}
-#top .t .sub{font-size:14px;color:var(--soft);margin-left:8px}
+#top .t .sub{font-size:14px;color:var(--soft);margin-left:8px;display:inline-block;max-width:calc(100vw - 640px);overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;transition:opacity .3s}
+html:not(.subready) #top .t .sub{opacity:0}
 @media(max-width:1100px){#top .t .sub{display:none}}
 #top .sp{flex:1}
 .seg{display:flex;align-items:center;height:30px;box-sizing:border-box;border:1px dashed var(--edge);border-radius:14px 255px 12px 225px/225px 12px 255px 14px;padding:2px;gap:2px;transform:rotate(.4deg)}
