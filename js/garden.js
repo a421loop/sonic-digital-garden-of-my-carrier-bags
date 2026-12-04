@@ -4,12 +4,17 @@
    The sheet must be shared as "Anyone with the link can view". */
 const SHEET_ID = "";
 const TABS_IN_SHEET=["Places","Worlds","Symbols","Seeds","People's Paths","Learning Trail","Sources","Tending Log"];
-function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+function rawCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
   else if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!=='\r')f+=c;}
-  if(f||row.length){row.push(f);rows.push(row);}
+  if(f||row.length){row.push(f);rows.push(row);}return rows;}
+function parseCSV(t){const rows=rawCSV(t);
   const h=(rows.shift()||[]).map(x=>x.trim());return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])));}
-async function readSheet(){if(!SHEET_ID)throw new Error("no sheet id");const T={};
+// the subtitle lives in the sheet's Read me tab, cell B1
+let SUB="for the worlds I want to be a part of";
+async function readSubtitle(){try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&range=A1:B1&sheet=${encodeURIComponent("Read me")}`);
+  if(!r.ok)return;const v=((rawCSV(await r.text())[0]||[])[1]||"").trim();if(v&&v.length<140){SUB=v;document.querySelectorAll("#home .sub").forEach(e=>e.textContent=v);document.title="my carrier bags: "+v;}}catch(e){}}
+async function readSheet(){if(!SHEET_ID)throw new Error("no sheet id");const T={};readSubtitle();
   await Promise.all(TABS_IN_SHEET.map(async name=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`);
     if(!r.ok){if(name==="Places")throw new Error(name);T[name]=[];return;}T[name]=parseCSV(await r.text());}));return T;}
 const fmtDate=v=>{if(!v)return "";const m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
@@ -248,7 +253,7 @@ const KEY=[
   let pm=false;try{pm=localStorage.getItem("panelmin")==="1"}catch(e){}setPanel(pm);hp.onclick=()=>setPanel(!document.body.classList.contains("nopanel"));}
 function about(first){
   document.getElementById("aboutcard").innerHTML=`<div class="aboutscroll">
-  <h1>my carrier bags</h1><div class="by" style="font-style:italic;margin:-2px 0 4px">for the worlds I want to be a part of</div><div class="by">Sarena Yousuf &middot; planted Dec 3, 2026</div>
+  <h1>my carrier bags</h1><div class="by" style="font-style:italic;margin:-2px 0 4px">${esc(SUB)}</div><div class="by">Sarena Yousuf &middot; planted Dec 3, 2026</div>
   <p>This is a digital sonic garden of my carrier bags. I attempt to garden using the things I have gathered.</p>
   <p>According to Le Guin, the first human tool was a carrier bag, a tool to bring energy home, instead of the spear, a tool of destruction.</p>
   <p>So where will you put your carrier bag, and what will you gather for your worlds?</p>
