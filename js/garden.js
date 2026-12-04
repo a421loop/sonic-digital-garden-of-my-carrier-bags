@@ -2,7 +2,7 @@
    Paste your Google Sheet's ID between the quotes. It is the long part of the sheet's address:
    docs.google.com/spreadsheets/d/  THIS PART  /edit
    The sheet must be shared as "Anyone with the link can view". */
-const SHEET_ID = "";
+const SHEET_ID = "1rvDHgfA6cRVarUilAnMd3APSILua4jeHywCwn-bguWE";
 const TABS_IN_SHEET=["Places","Worlds","Symbols","Seeds","People's Paths","Learning Trail","Sources","Tending Log"];
 function rawCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
