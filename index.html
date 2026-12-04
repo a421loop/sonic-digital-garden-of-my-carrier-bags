@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my carrier bags: for the worlds I want to be a part of</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- the pencil texture used by every drawn icon -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <filter id="pencil">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="4"/>
+    </filter>
+  </svg>
+
+  <header id="top">
+    <div class="brand">
+      <span class="t" id="home">my carrier bags <span class="sub">for the worlds I want to be a part of</span></span>
+      <div class="row2">
+        <span class="sign">
+          <span id="sky"><span id="night"></span><span id="skyline"></span><span class="pop" id="skypop"></span></span>
+          <span id="tended"></span>
+        </span>
+        <div class="seg"><button id="vg" class="on">Garden</button><button id="vs">Sheet</button></div>
+      </div>
+    </div>
+    <span class="sp"></span>
+    <button class="ib gardenonly" id="lbls" title="labels"></button>
+    <button class="ib" id="sound" title="mute"></button>
+    <button class="ib" id="bagbtn" title="your bag"><span id="bagi"></span><span id="bagn" class="badge">0</span></button>
+  </header>
+
+  <main>
+    <div id="field">
+      <div id="ground"><canvas id="cv" width="1150" height="775"></canvas></div>
+    </div>
+    <div id="legend"></div>
+    <button id="help" class="ib" title="about"></button>
+    <div id="sheet"></div>
+    <div id="tabs"></div>
+  </main>
+
+  <aside id="panel"></aside>
+  <div id="about" class="hide"><div class="card" id="aboutcard"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/snapshot.js"></script>
+  <script src="js/garden.js"></script>
+</body>
+</html>
